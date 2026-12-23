@@ -95,6 +95,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 .tool-card {
   display: grid;
   gap: 0.5rem;
+  align-content: start;
   height: 100%;
   padding: 1.5rem;
   border: 1px solid var(--line);
@@ -108,6 +109,20 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 .card-title { color: var(--accent); font-size: 1.25rem; font-weight: 700; text-decoration: underline; }
 .card-wave { width: 100%; margin-bottom: 0.5rem; }
 .card-wave path { fill: none; stroke: var(--wave); stroke-width: 3; }
+
+.close-tool {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.close-tool:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Calculator */
 .calculator { display: grid; gap: 1.25rem; align-items: start; }

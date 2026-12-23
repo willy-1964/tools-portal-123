@@ -6,6 +6,7 @@
   <title>Wireless Tools Portal</title>
   <meta name="description" content="Small, free tools that help school students explore how wireless signals work.">
   <script src="js/theme.js"></script>
+  <script src="js/portal.js" defer></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,21 +16,35 @@
   </header>
 
   <main>
-    <h1>See how wireless signals work</h1>
-    <p class="intro">Try small tools that turn wireless ideas into numbers you can picture.</p>
+    <section id="home" class="view">
+      <h1 tabindex="-1">See how wireless signals work</h1>
+      <p class="intro">Try small tools that turn wireless ideas into numbers you can picture.</p>
 
-    <h2>Tools</h2>
-    <ul class="tool-list">
-      <li>
-        <a class="tool-card" href="tools/wavelength-calculator.html">
-          <svg class="card-wave" viewBox="0 0 240 48" aria-hidden="true" focusable="false">
-            <path d="M0 24 Q15 -8 30 24 T60 24 T90 24 T120 24 T150 24 T180 24 T210 24 T240 24"/>
-          </svg>
-          <span class="card-title">Wavelength Calculator</span>
-          <span>Enter a radio frequency and find out how long one wave is.</span>
-        </a>
-      </li>
-    </ul>
+      <h2>Tools</h2>
+      <ul class="tool-list">
+        <li>
+          <a class="tool-card" href="tools/wavelength-calculator.html">
+            <svg class="card-wave" viewBox="0 0 240 48" aria-hidden="true" focusable="false">
+              <path d="M0 24 Q15 -8 30 24 T60 24 T90 24 T120 24 T150 24 T180 24 T210 24 T240 24"/>
+            </svg>
+            <span class="card-title">Wavelength Calculator</span>
+            <span>Enter a radio frequency and find out how long one wave is.</span>
+          </a>
+        </li>
+        <li>
+          <a class="tool-card" href="#tool-1">
+            <span class="card-title">Tool 1 — coming soon</span>
+            <span>A placeholder for the next tool.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="tool-1" class="view" hidden>
+      <p><a class="close-tool" href="#home">Close tool</a></p>
+      <h1 tabindex="-1">Tool 1 — coming soon</h1>
+      <p class="intro">This tool is not ready yet. Please check back later.</p>
+    </section>
   </main>
 </body>
 </html>
