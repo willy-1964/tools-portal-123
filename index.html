@@ -18,17 +18,21 @@
 
   <main>
     <section id="home" class="view">
-      <h1 tabindex="-1">See how wireless signals work</h1>
-      <p class="intro">Try small tools that turn wireless ideas into numbers you can picture.</p>
-      <noscript><p class="error">These tools need JavaScript. Please turn it on in your browser.</p></noscript>
+      <div class="hero">
+        <div class="hero-text">
+          <h1 tabindex="-1">See how wireless signals work</h1>
+          <p class="intro">Try small tools that turn wireless ideas into numbers you can picture.</p>
+          <noscript><p class="error">These tools need JavaScript. Please turn it on in your browser.</p></noscript>
+        </div>
+        <svg class="hero-wave" viewBox="0 0 1000 170" aria-hidden="true" focusable="false">
+          <path class="wave" d="M0 82 C36.4 14.4 63.6 14.4 100 82 C136.4 149.6 163.6 149.6 200 82 C236.4 14.4 263.6 14.4 300 82 C336.4 149.6 363.6 149.6 400 82 C436.4 14.4 463.6 14.4 500 82 C536.4 149.6 563.6 149.6 600 82 C636.4 14.4 663.6 14.4 700 82 C736.4 149.6 763.6 149.6 800 82 C836.4 14.4 863.6 14.4 900 82 C936.4 149.6 963.6 149.6 1000 82"/>
+        </svg>
+      </div>
 
       <h2>Tools</h2>
       <ul class="tool-list">
         <li>
           <a class="tool-card" href="#wavelength-calculator">
-            <svg class="card-wave" viewBox="0 0 240 48" aria-hidden="true" focusable="false">
-              <path d="M0 24 Q15 -8 30 24 T60 24 T90 24 T120 24 T150 24 T180 24 T210 24 T240 24"/>
-            </svg>
             <span class="card-title">Wavelength Calculator</span>
             <span>Enter a radio frequency and find out how long one wave is.</span>
           </a>
@@ -41,8 +45,8 @@
       <h1 tabindex="-1">Wavelength Calculator</h1>
       <p class="intro">Enter a radio frequency to find out how long one wave is.</p>
 
-      <div class="calculator">
-        <section class="panel" aria-labelledby="wavelength-input-heading">
+      <section class="calculator" aria-labelledby="wavelength-input-heading">
+        <div class="calculator-body">
           <h2 id="wavelength-input-heading">Your signal</h2>
           <div class="fields">
             <div class="field">
@@ -57,9 +61,16 @@
                 <option value="GHz" selected>GHz</option>
               </select>
             </div>
+            <p id="wavelength-sentence" class="sentence">makes each wave</p>
           </div>
-          <p id="wavelength-range-hint" class="hint">Use a frequency from 3&nbsp;kHz to 300&nbsp;GHz.</p>
-          <p id="wavelength-error" class="error" role="status"></p>
+
+          <div role="status">
+            <div id="wavelength-result" hidden>
+              <p id="wavelength-answer" class="answer"></p>
+              <p id="wavelength-comparison" class="comparison"></p>
+            </div>
+            <p id="wavelength-error" class="error"></p>
+          </div>
 
           <h3 id="wavelength-examples-heading">Try an example</h3>
           <div class="examples" role="group" aria-labelledby="wavelength-examples-heading">
@@ -67,22 +78,16 @@
             <button type="button" data-value="2.4" data-unit="GHz">Wi-Fi (2.4 GHz)</button>
             <button type="button" data-value="5" data-unit="GHz">Wi-Fi (5 GHz)</button>
           </div>
-        </section>
+          <p id="wavelength-range-hint" class="note">Use a frequency from 3&nbsp;kHz to 300&nbsp;GHz.</p>
+        </div>
 
-        <section id="wavelength-result" class="panel" aria-labelledby="wavelength-result-heading" hidden>
-          <h2 id="wavelength-result-heading">One wave is</h2>
-          <div role="status">
-            <p id="wavelength-answer" class="answer"></p>
-            <p id="wavelength-comparison"></p>
-          </div>
-          <svg class="wave-diagram" viewBox="0 0 320 110" role="img" aria-label="A wave, with one wavelength marked from one peak to the next">
-            <path class="wave" d="M0 70 C14.6 34 25.4 34 40 70 S65.4 106 80 70 S105.4 34 120 70 S145.4 106 160 70 S185.4 34 200 70 S225.4 106 240 70 S265.4 34 280 70 S305.4 106 320 70"/>
-            <path class="marker" d="M100 14 V40 M180 14 V40 M100 22 H180 M107 17 L100 22 L107 27 M173 17 L180 22 L173 27"/>
-            <text x="190" y="27">one wavelength</text>
-          </svg>
-          <p class="hint">The picture shows the idea. It is not drawn to scale.</p>
-        </section>
-      </div>
+        <svg class="wave-diagram" viewBox="0 0 800 220" role="img" aria-label="A wave, with one wavelength marked from one peak to the next">
+          <path class="wave" d="M0 148 C36.4 88.2 63.6 88.2 100 148 C136.4 207.8 163.6 207.8 200 148 C236.4 88.2 263.6 88.2 300 148 C336.4 207.8 363.6 207.8 400 148 C436.4 88.2 463.6 88.2 500 148 C536.4 207.8 563.6 207.8 600 148 C636.4 88.2 663.6 88.2 700 148 C736.4 207.8 763.6 207.8 800 148"/>
+          <path class="marker" d="M250 38V72 M450 38V72 M250 54H450"/>
+          <text x="468" y="66">one wavelength</text>
+        </svg>
+        <p class="note diagram-note">The picture shows the idea. It is not drawn to scale.</p>
+      </section>
 
       <section id="wavelength-steps" aria-labelledby="wavelength-steps-heading" hidden>
         <h2 id="wavelength-steps-heading">How we worked it out</h2>

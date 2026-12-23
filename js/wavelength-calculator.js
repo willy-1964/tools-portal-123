@@ -70,6 +70,7 @@
     const { hertz, error } = readFrequency();
     byId("error").textContent = error || "";
     input.setAttribute("aria-invalid", String(Boolean(error)));
+    byId("sentence").hidden = Boolean(error);
     byId("result").hidden = Boolean(error);
     byId("steps").hidden = Boolean(error);
     if (error) return;
