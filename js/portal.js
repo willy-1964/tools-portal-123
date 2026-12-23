@@ -1,6 +1,6 @@
 // Opens and closes tools inside index.html.
 // Each tool is a <section class="view"> whose id matches the card's link,
-// for example href="#tool-1" opens id="tool-1". Any other address shows home.
+// for example href="#my-tool" opens id="my-tool". Any other address shows home.
 (function () {
   const views = Array.from(document.querySelectorAll(".view"));
   const home = document.getElementById("home");

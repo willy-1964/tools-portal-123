@@ -11,19 +11,17 @@
 Update this list as files are added.
 
 - `index.html`: the portal, with a card for each tool; tools open and close inside this page
-- `tools/`: tools that still have their own page (the wavelength calculator)
 - `css/style.css`: styles shared by every page; theme colors are set at the top
 - `js/theme.js`: light/dark theme button, shared by every page
 - `js/portal.js`: opens and closes tools inside `index.html`
-- `js/`: also holds one script per tool, named after the tool's page
+- `js/wavelength-calculator.js`: the wavelength calculator; each tool gets its own script, named after its section in `index.html`
 
 ## Feature Plan
 
 ### Phase 1: portal plus one tool
 
-- [x] Portal in `index.html`: a card for each tool, light/dark theme, and a placeholder tool ("Tool 1 — coming soon") that opens and closes inside the page
-- [x] First tool: wavelength calculator, on its own page for now
-- [ ] Move the wavelength calculator into the portal, replacing the placeholder
+- [x] Portal in `index.html`: a card for each tool, light/dark theme, and navigation that opens and closes tools inside the page
+- [x] First tool: wavelength calculator, opened inside the portal in place of the placeholder
 - [ ] Choose a visual design; keep styling simple and neutral until then
 
 ## Key Requirements

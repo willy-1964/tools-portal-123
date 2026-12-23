@@ -31,7 +31,8 @@
     [Infinity, "about as far as an hour's drive"],
   ];
 
-  const byId = (id) => document.getElementById(id);
+  // Every id in this tool starts with "wavelength-", so tools cannot clash.
+  const byId = (id) => document.getElementById("wavelength-" + id);
   const input = byId("frequency");
   const unit = byId("unit");
 
@@ -78,7 +79,7 @@
     const hertzText = formatNumber(hertz, 14);
     const metresText = formatNumber(metres, 6);
 
-    byId("wavelength").textContent = length;
+    byId("answer").textContent = length;
     byId("comparison").textContent = "That is " + COMPARISONS.find(([limit]) => metres < limit)[1] + ".";
     byId("step-hertz").textContent =
       `${formatNumber(Number(input.value), 14)} ${unit.value} × ${formatNumber(HERTZ_PER_UNIT[unit.value], 14)} = ${hertzText} Hz`;
@@ -89,7 +90,7 @@
 
   input.addEventListener("input", update);
   unit.addEventListener("change", update);
-  document.querySelectorAll(".examples button").forEach(function (button) {
+  byId("calculator").querySelectorAll(".examples button").forEach(function (button) {
     button.addEventListener("click", function () {
       input.value = button.dataset.value;
       unit.value = button.dataset.unit;
