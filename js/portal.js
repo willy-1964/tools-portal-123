@@ -1,15 +1,18 @@
 // Opens and closes tools inside index.html.
 // Each tool is a <section class="view"> whose id matches the card's link,
-// for example href="#my-tool" opens id="my-tool". Any other address shows home.
+// for example href="#my-tool" opens id="my-tool". An address with no
+// ending opens the section that index.html shows first (the one without
+// "hidden"). Any other address shows home.
 (function () {
   const views = Array.from(document.querySelectorAll(".view"));
   const home = document.getElementById("home");
+  const start = views.find((view) => !view.hidden);
   const siteTitle = document.title;
-  let current = home;
+  let current = start;
 
   function show() {
     const id = location.hash.slice(1);
-    const next = views.find((view) => view.id === id) || home;
+    const next = id === "" ? start : views.find((view) => view.id === id) || home;
     const previous = current;
     current = next;
 

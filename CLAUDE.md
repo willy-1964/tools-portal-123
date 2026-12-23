@@ -10,7 +10,7 @@
 
 Update this list as files are added.
 
-- `index.html`: the portal, with a card for each tool; tools open and close inside this page
+- `index.html`: the portal, with a card for each tool; tools open and close inside this page, and the wavelength calculator opens first
 - `css/style.css`: styles shared by every page; theme colors are set at the top
 - `fonts/`: the site's two fonts and their licenses, stored here so no outside service is needed
 - `js/theme.js`: light/dark theme button, shared by every page

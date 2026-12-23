@@ -12,17 +12,17 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="site-name" href="index.html" aria-current="page">Wireless Tools Portal</a>
+    <a class="site-name" href="#home">Wireless Tools Portal</a>
     <button class="theme-toggle" type="button">Dark theme</button>
   </header>
 
   <main>
-    <section id="home" class="view">
+    <noscript><p class="error">These tools need JavaScript. Please turn it on in your browser.</p></noscript>
+    <section id="home" class="view" hidden>
       <div class="hero">
         <div class="hero-text">
           <h1 tabindex="-1">See how wireless signals work</h1>
           <p class="intro">Try small tools that turn wireless ideas into numbers you can picture.</p>
-          <noscript><p class="error">These tools need JavaScript. Please turn it on in your browser.</p></noscript>
         </div>
         <svg class="hero-wave" viewBox="0 0 1000 170" aria-hidden="true" focusable="false">
           <path class="wave" d="M0 82 C36.4 14.4 63.6 14.4 100 82 C136.4 149.6 163.6 149.6 200 82 C236.4 14.4 263.6 14.4 300 82 C336.4 149.6 363.6 149.6 400 82 C436.4 14.4 463.6 14.4 500 82 C536.4 149.6 563.6 149.6 600 82 C636.4 14.4 663.6 14.4 700 82 C736.4 149.6 763.6 149.6 800 82 C836.4 14.4 863.6 14.4 900 82 C936.4 149.6 963.6 149.6 1000 82"/>
@@ -40,7 +40,7 @@
       </ul>
     </section>
 
-    <section id="wavelength-calculator" class="view" hidden>
+    <section id="wavelength-calculator" class="view">
       <p><a class="close-tool" href="#home">Close tool</a></p>
       <h1 tabindex="-1">Wavelength Calculator</h1>
       <p class="intro">Enter a radio frequency to find out how long one wave is.</p>
