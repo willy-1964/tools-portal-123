@@ -8,9 +8,13 @@
 
 ## Project Structure
 
-The repository is nearly empty for now. Update this list as files are added.
+Update this list as files are added.
 
-- `CLAUDE.md`: this file, at the top level
+- `index.html`: home page, with a card for each tool
+- `tools/`: one HTML page per tool
+- `css/style.css`: styles shared by every page; theme colors are set at the top
+- `js/theme.js`: light/dark theme button, shared by every page
+- `js/`: also holds one script per tool, named after the tool's page
 
 ## Key Requirements
 

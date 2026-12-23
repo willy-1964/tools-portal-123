@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wavelength Calculator - Wireless Tools Portal</title>
+  <meta name="description" content="Enter a radio frequency and find out how long one wave is, with the steps shown.">
+  <script src="../js/theme.js"></script>
+  <script src="../js/wavelength-calculator.js" defer></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="../index.html">Wireless Tools Portal</a>
+    <button class="theme-toggle" type="button">Dark theme</button>
+  </header>
+
+  <main>
+    <p><a href="../index.html">Back to all tools</a></p>
+    <h1>Wavelength Calculator</h1>
+    <p class="intro">Enter a radio frequency to find out how long one wave is.</p>
+    <noscript><p class="error">This calculator needs JavaScript. Please turn it on in your browser.</p></noscript>
+
+    <div class="calculator">
+      <section class="panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Your signal</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="frequency">Frequency</label>
+            <input id="frequency" type="text" inputmode="decimal" autocomplete="off" value="2.4" aria-describedby="range-hint error">
+          </div>
+          <div class="field">
+            <label for="unit">Unit</label>
+            <select id="unit">
+              <option value="kHz">kHz</option>
+              <option value="MHz">MHz</option>
+              <option value="GHz" selected>GHz</option>
+            </select>
+          </div>
+        </div>
+        <p id="range-hint" class="hint">Use a frequency from 3&nbsp;kHz to 300&nbsp;GHz.</p>
+        <p id="error" class="error" role="status"></p>
+
+        <h3 id="examples-heading">Try an example</h3>
+        <div class="examples" role="group" aria-labelledby="examples-heading">
+          <button type="button" data-value="100" data-unit="MHz">FM radio (100 MHz)</button>
+          <button type="button" data-value="2.4" data-unit="GHz">Wi-Fi (2.4 GHz)</button>
+          <button type="button" data-value="5" data-unit="GHz">Wi-Fi (5 GHz)</button>
+        </div>
+      </section>
+
+      <section id="result" class="panel" aria-labelledby="result-heading" hidden>
+        <h2 id="result-heading">One wave is</h2>
+        <div role="status">
+          <p id="wavelength" class="answer"></p>
+          <p id="comparison"></p>
+        </div>
+        <svg class="wave-diagram" viewBox="0 0 320 110" role="img" aria-label="A wave, with one wavelength marked from one peak to the next">
+          <path class="wave" d="M0 70 C14.6 34 25.4 34 40 70 S65.4 106 80 70 S105.4 34 120 70 S145.4 106 160 70 S185.4 34 200 70 S225.4 106 240 70 S265.4 34 280 70 S305.4 106 320 70"/>
+          <path class="marker" d="M100 14 V40 M180 14 V40 M100 22 H180 M107 17 L100 22 L107 27 M173 17 L180 22 L173 27"/>
+          <text x="190" y="27">one wavelength</text>
+        </svg>
+        <p class="hint">The picture shows the idea. It is not drawn to scale.</p>
+      </section>
+    </div>
+
+    <section id="steps" aria-labelledby="steps-heading" hidden>
+      <h2 id="steps-heading">How we worked it out</h2>
+      <ol class="steps">
+        <li>
+          <p>Change the frequency to hertz (Hz).</p>
+          <p id="step-hertz" class="working"></p>
+        </li>
+        <li>
+          <p>Divide the speed of light by the frequency.</p>
+          <p id="step-divide" class="working"></p>
+        </li>
+        <li>
+          <p>Round to 3 significant figures and pick a handy unit.</p>
+          <p id="step-round" class="working"></p>
+        </li>
+      </ol>
+      <p class="hint">Radio waves travel at the speed of light: 299,792,458 metres per second. School books often round this to 300,000,000, so your answer may differ slightly.</p>
+    </section>
+
+    <section aria-labelledby="ideas-heading">
+      <h2 id="ideas-heading">What the words mean</h2>
+      <dl class="ideas">
+        <div>
+          <dt>Frequency</dt>
+          <dd>How many waves pass by each second. It is measured in hertz (Hz). 1&nbsp;kHz is a thousand hertz, 1&nbsp;MHz is a million, and 1&nbsp;GHz is a billion.</dd>
+        </div>
+        <div>
+          <dt>Wavelength</dt>
+          <dd>The length of one complete wave, such as from one peak to the next.</dd>
+        </div>
+        <div>
+          <dt>How they are linked</dt>
+          <dd>A higher frequency means shorter waves. Double the frequency and each wave is half as long.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
